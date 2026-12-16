@@ -4,6 +4,12 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-27",
   "compatibility_flags": ["nodejs_compat"],
+  // Both hostnames are served by this Worker. SITE_URL (src/lib/site.ts) is
+  // the www host, so it must never be left pointing at another origin.
+  "routes": [
+    { "pattern": "byteiq.tech", "custom_domain": true },
+    { "pattern": "www.byteiq.tech", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
